@@ -153,7 +153,6 @@ with overview:
         ("avg_generated_tokens", "میانگین توکن خروجی", None, ""),
         ("avg_generation_calls", "میانگین فراخوانی مدل", None, ""),
         ("avg_elapsed_seconds", "میانگین زمان تولید برای هر سؤال (ثانیه)", None, ""),
-        ("judge_failures", "خطاهای قالب داوری", None, ""),
     ]
     for start in range(0, len(chart_specs), 2):
         left, right = st.columns(2)
@@ -176,7 +175,7 @@ with overview:
     columns = [
         "method", "questions", "correct", "accuracy", "parseable_answers",
         "avg_input_tokens", "avg_generated_tokens", "avg_total_tokens",
-        "avg_generation_calls", "avg_elapsed_seconds", "judge_failures",
+        "avg_generation_calls", "avg_elapsed_seconds",
     ]
     table = summary[[name for name in columns if name in summary.columns]].copy()
     if "accuracy" in table:
@@ -186,9 +185,10 @@ with overview:
         "accuracy": "دقت", "parseable_answers": "پاسخ قابل استخراج",
         "avg_input_tokens": "توکن ورودی", "avg_generated_tokens": "توکن خروجی",
         "avg_total_tokens": "مجموع توکن", "avg_generation_calls": "فراخوانی",
-        "avg_elapsed_seconds": "زمان متوسط (ثانیه)", "judge_failures": "خطای داوری",
+        "avg_elapsed_seconds": "زمان متوسط (ثانیه)",
     })
     st.dataframe(table, width="stretch", hide_index=True)
+    st.caption("در روش ToT-inspired دو مسیر پیشنهادی تولید و سپس با یک مرحله داوری مقایسه می‌شوند؛ بنابراین دقت و هزینه محاسباتی را باید در کنار هم تفسیر کرد.")
 
     if comparisons:
         st.markdown("#### مقایسه اجراهای مستقل")
